@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShellHub: free blueprints and APIs for the Shopify apps you build in Shell</title>
+  <meta name="description" content="Build your own Shopify app in Shell. ShellHub gives you free blueprints to start from, and APIs for what Shell can't do yet: email, order tracking, images and more.">
+  <meta property="og:title" content="Build your own Shopify app. Plug in what's missing.">
+  <meta property="og:description" content="Free blueprints and plug-in APIs for apps built in Shell.">
+  <meta property="og:image" content="https://shellhub.ai/assets/share.png">
+  <link rel="icon" href="assets/shellhub-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/shellhub-favicon-180.png">
+  <link rel="preload" href="assets/fonts/Host-Grotesk-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="modulepreload" href="assets/stage.js?v=31">
+  <link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+  <header class="nav"><div class="wrap">
+    <a href="#top" class="brand" aria-label="ShellHub by qikify"><picture><source media="(max-width: 700px)" srcset="assets/shellhub-logo-on-ink.svg"><img src="assets/shellhub-by-qikify-on-ink.svg" alt=""></picture></a>
+    <nav aria-label="Main"><a href="#offers">Why ShellHub</a><a href="#apis">APIs</a><a href="#blueprints">Blueprints</a><a href="#faq">FAQ</a></nav>
+    <button type="button" class="btn small" data-join>Join the waitlist</button>
+  </div></header>
+
+  <main id="top">
+    <!-- An app built in Shell, taken apart. Four example apps. It plays by itself (app.js) and is drawn by assets/stage.js. -->
+    <section class="hero" id="hero" data-step="0">
+      <div class="wrap">
+        <div class="copy">
+          <h1>Build your own Shopify app. <em>Plug in what's missing.</em></h1>
+          <p class="lead">Free blueprints for Shell, Shopify's AI app builder. And APIs for what Shell can't do yet.</p>
+          <form class="join" data-waitlist></form>
+          <a class="link more" href="#blueprints">Or start with a free blueprint</a>
+        </div>
+        <div class="holo" role="img" aria-label="An app built in Shell, shown in layers: front end, settings and back end. One layer is missing. A ShellHub API fills it and the app works.">
+          <canvas id="stage"></canvas>
+          <ul class="labels" aria-hidden="true">
+              <li data-for="front"><i class="ic window"></i><b>Front end</b><span><img class="bag" src="assets/shopify-bag.svg" alt=""><img src="assets/shell-icon.svg" alt="">On your store</span></li>
+              <li data-for="settings"><i class="ic sliders"></i><b>Settings</b><span><img class="bag" src="assets/shopify-bag.svg" alt=""><img src="assets/shell-icon.svg" alt="">In your admin</span></li>
+              <li data-for="no"><i class="ic cross"></i><b><u data-no></u></b><span><img src="assets/shell-icon.svg" alt="">Shell can't do it</span></li>
+              <li data-for="yes"><i class="hub"><img src="assets/shellhub-icon.svg" alt=""></i><b><u data-yes></u></b><span>ShellHub API</span></li>
+              <li data-for="back"><i class="ic base"></i><b>Back end</b><span><img class="bag" src="assets/shopify-bag.svg" alt="">Your store data</span></li>
+              <li data-for="done"><b data-done></b><span data-did></span></li>
+          </ul>
+        </div>
+        <div class="tell">
+          <p id="tell" aria-live="off"></p>
+          <div class="cases"><div role="group" aria-label="Choose an app"></div><button type="button" id="pause" aria-label="Pause the animation"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+    <section id="offers"><div class="frame">
+      <div class="lead-cell"><h2>Every ecommerce API your app needs, in one place. <span>Add ShellHub once, then plug any part into any app you build in Shell.</span></h2>
+        <div class="board" id="board" role="img" aria-label="The ShellHub mark in glass, with six APIs plugged into it: email, tracking, images, bot check, payments and SMS."></div></div>
+      <ul class="cells three">
+        <li><p><b>More security.</b> Bots stay out of your forms, and new apps stay drafts until you say go.</p></li>
+        <li><p><b>Pay for what you use.</b> No monthly plan for each app. Free during early access.</p></li>
+        <li><p><b>People who help.</b> Shopify Support doesn't cover Shell yet. Ask the qikify team instead.</p></li>
+      </ul>
+      <div class="ask"><p>Get all six in one place.</p><div><button type="button" class="btn" data-join>Join the waitlist</button></div></div>
+    </div></section>
+
+    <section id="apis"><div class="frame">
+      <header class="head"><h2>Parts you can plug in. <span>Coming soon, and free during early access.</span></h2><div class="tools"><label class="find"><span class="sr">Search APIs</span><input id="api-find" type="search" placeholder="Search APIs" autocomplete="off"></label><button type="button" class="ghost-btn" id="api-all" aria-expanded="false"></button></div></header>
+      <ul id="api-list" class="cells three apis"></ul><p class="none" id="api-none" hidden></p>
+      <div class="ask"><p>Tell us which ones you need first.</p><div><button type="button" class="btn" data-join="pick">Choose your APIs</button></div></div>
+    </div></section>
+
+    <section id="blueprints"><div class="frame pick">
+      <div class="side"><h2>Start from a free blueprint.</h2><ul id="bp-list" aria-label="Free blueprints"></ul></div>
+      <div class="pane" id="bp-pane"></div>
+    </div></section>
+
+    <section id="merchants"><div class="frame">
+      <header class="head"><h2>Made by qikify, trusted by 89,000+ merchants.</h2></header>
+      <div class="story" id="story"><div class="photo"></div><div class="tale"><blockquote></blockquote><p class="who"></p><div class="names" role="group" aria-label="Choose a story"></div></div></div>
+      <ul class="logos"><li><img src="assets/q/logo-anker.webp" alt="Anker" width="241" height="44" loading="lazy"></li><li><img src="assets/q/logo-sony.webp" alt="Sony" width="240" height="44" loading="lazy"></li><li><img src="assets/q/logo-the-purest-co.webp" alt="The Purest Co" width="249" height="126" loading="lazy"></li><li><img src="assets/q/logo-reebok.webp" alt="Reebok" width="165" height="76" loading="lazy"></li><li><img src="assets/q/logo-seiko.webp" alt="Seiko" width="213" height="40" loading="lazy"></li><li><img src="assets/q/logo-beardbrand.webp" alt="Beardbrand" width="299" height="40" loading="lazy"></li><li><img src="assets/q/logo-the-inkey-list.webp" alt="The Inkey List" width="329" height="34" loading="lazy"></li></ul>
+      <div class="ask"><p>Get the same team behind your Shell apps.</p><div><a class="ghost-btn" href="https://qikify.com/pages/customers" target="_blank" rel="noreferrer">All stories</a><button type="button" class="btn" data-join>Join the waitlist</button></div></div>
+    </div></section>
+
+    <section id="faq"><div class="frame faq">
+      <header><h2>Questions</h2><p>Can't find yours? The qikify team will answer.</p><a class="btn" href="https://qikify.com/pages/contact" target="_blank" rel="noreferrer">Ask us</a></header>
+      <div>
+        <details><summary>What is Shell?</summary><p>Shell is Shopify's app for building your own software. You say what you want, and it builds it on your store. ShellHub is a separate product that works with the apps you make there.</p></details>
+        <details><summary>What can't Shell do?</summary><p>One example: we asked it for a reviews app. It built the stars, photos and approval page, then told us: “I didn't build the review email, because apps here can only send buyers emails their order needs or a service they asked for.” ShellHub makes parts like that one.</p></details>
+        <details><summary>Do I need to know code?</summary><p>No. A blueprint is plain English. You paste it into Shell and change any words you like.</p></details>
+        <details><summary>What does it cost?</summary><p>Blueprints are free. APIs are free during early access. After that you pay for what they do, not a monthly plan.</p></details>
+      </div>
+    </div></section>
+    </div>
+
+    <section class="close"><div class="wrap">
+<div class="mark"><img src="assets/glass/mark.webp?v=31" alt="" width="1200" height="1200" loading="lazy"></div>
+      <div><h2>Get what Shell doesn't have yet.</h2><p>Join the waitlist and use every API free during early access.</p><form class="join" data-waitlist></form></div>
+    </div></section>
+  </main>
+
+  <footer id="foot">
+    <div class="wrap">
+      <div class="cols">
+        <p class="say">Free blueprints and APIs for the Shopify apps you build in Shell.</p>
+        <nav aria-label="ShellHub"><b>ShellHub</b><a href="#offers">Why ShellHub</a><a href="#apis">APIs</a><a href="#blueprints">Blueprints</a><a href="#faq">FAQ</a></nav>
+        <nav aria-label="qikify"><b>By qikify</b><a href="https://qikify.com" target="_blank" rel="noreferrer">qikify.com</a><a href="https://qikify.com/pages/customers" target="_blank" rel="noreferrer">Customer stories</a><a href="https://qikify.com/pages/contact" target="_blank" rel="noreferrer">Contact</a></nav>
+        <nav aria-label="Legal"><b>Legal</b><a href="https://shellhub.ai/policies/privacy-policy">Privacy</a><a href="https://shellhub.ai/policies/terms-of-service">Terms</a></nav>
+      </div>
+    </div>
+    <div class="word" role="img" aria-label="ShellHub"><img src="assets/glass/word-off.webp?v=31" alt="" width="2419" height="638" loading="lazy"><img class="on" src="assets/glass/word-on.webp?v=31" alt="" width="2419" height="638" loading="lazy"></div>
+  </footer>
+
+  <dialog id="join" aria-labelledby="join-title"><button type="button" class="x" aria-label="Close"></button>
+    <div class="art" id="join-art" aria-hidden="true"></div>
+    <div class="join-body"><h2 id="join-title"></h2><p id="join-text"></p>
+      <fieldset id="join-pick"><legend>Which do you need first?</legend></fieldset>
+      <form class="join" data-waitlist></form></div></dialog>
+  <dialog id="bp" aria-labelledby="bp-title"><button type="button" class="x" aria-label="Close"></button>
+    <figure class="shot"><img id="bp-shot" alt="" width="880" height="660"></figure>
+    <div class="bp-body"><h2 id="bp-title"></h2><p id="bp-does"></p><p id="bp-prompt"></p>
+      <div class="acts"><button type="button" class="btn" id="bp-copy">Copy blueprint</button><a class="link" href="https://shell.app" target="_blank" rel="noreferrer">Open Shell</a></div>
+      <button type="button" class="link" id="bp-api"></button></div></dialog>
+
+  <script src="data.js?v=31"></script>
+  <script type="module" src="app.js?v=31"></script>
+  <!-- Preview comments: loads only on the tailnet or localhost, never on shellhub.ai -->
+  <script>
+    if (/(\.ts\.net|^localhost|^127\.0\.0\.1)$/.test(location.hostname)) document.body.append(Object.assign(document.createElement("script"), { src: "https://thomas.tail98d0c2.ts.net/inspect.js" }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+dist/
+.vercel/
+node_modules/
+.env*
+.DS_Store
+# old versions, pitches and raw renders stay on the machine
+_versions/
+pitch/
+_render/*
+!_render/glass.py
+!_render/post.py
+!_render/word.py
+!_render/web_word.py
